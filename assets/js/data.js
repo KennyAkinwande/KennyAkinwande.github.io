@@ -277,7 +277,7 @@ const portfolioData = {
     {
       step: "Engage the right people",
       text: "Interviews, discovery sessions and workshops with clinical, administrative and technical stakeholders.",
-      evidence: "Power-Interest matrix and RACI across 28 stakeholder groups."
+      evidence: "Power-Interest matrix and RACI across 24 stakeholder groups."
     },
     {
       step: "Map the current process",
@@ -581,20 +581,20 @@ const portfolioData = {
       categories: ["Business Analysis", "Healthcare Technology", "Digital Transformation", "Project Management"],
       role: "Healthcare Business Analyst / Digital Transformation Business Analyst",
       image: "assets/images/projects/closed-loop-medication-platform-thumbnail.webp",
-      imageAlt: "Cover for the Closed-Loop Medication Platform project: a $42.0 million projected NPV beside the cumulative cash chart",
+      imageAlt: "Cover for the Closed-Loop Medication Platform project: a $24.0 million Year 1 investment beside the cumulative cash chart",
       gallery: [
-        { src: "assets/images/projects/gallery/medication-business-case.webp", alt: "Business case summary: $28.0M Year 1 investment, $27.3M annual benefit, $42.0M net present value and a 2.3-year payback, with a cumulative net cash chart over five years", caption: "Business case: $28.0M in Year 1 and $27.3M a year at full run-rate, cash-positive early in Year 3, with a $42.0M NPV and $60.3M net over five years." },
+        { src: "assets/images/projects/gallery/medication-business-case.webp", alt: "Business case summary: $24.0M Year 1 investment, $17.8M annual benefit, $14.2M net annual benefit and a 2.4-year payback, with a cumulative net cash chart", caption: "Business case: $24.0M in Year 1, $17.8M a year at full run-rate, cash-positive during Year 3 and +$23.1M by Year 4." },
         { src: "assets/images/projects/gallery/medication-closed-loop.webp", alt: "Diagram of the closed loop: prescribe, verify, dispense and administer, with the record returning to the ordering system", caption: "The recommended design: each of the four steps checks the one before it, and the dose record closes the loop." },
-        { src: "assets/images/projects/gallery/medication-stakeholder-matrix.webp", alt: "Power-interest stakeholder matrix placing 28 stakeholder groups in four quadrants: 13 manage closely, 3 keep satisfied, 11 keep informed and 1 monitor", caption: "Stakeholder analysis matrix: 28 groups placed by formal power and interest. Only the 13 groups that can approve, fund, stop or contract the programme are managed closely." }
+        { src: "assets/images/projects/gallery/medication-stakeholder-matrix.webp", alt: "Power-interest stakeholder matrix placing 24 stakeholder groups in four quadrants", caption: "Stakeholder analysis matrix: 24 groups placed by power and interest, with 17 managed closely." }
       ],
-      summary: "A business case and implementation strategy for an integrated closed-loop platform for medication, laboratory and imaging orders across a 57-site network of 12 hospitals and 45 clinics, covering stakeholder analysis, solution assessment, financial modelling, requirements traceability and delivery planning.",
+      summary: "A business case and implementation strategy for an integrated closed-loop medication management platform across a 57-site network of 12 hospitals and 45 clinics, covering stakeholder analysis, solution assessment, financial modelling, requirements traceability and delivery planning.",
       tools: ["Microsoft Excel", "Microsoft PowerPoint", "Stakeholder Analysis Matrix", "Power-Interest Matrix", "RACI Matrix", "Requirements Traceability Matrix", "Business Case and Financial Modelling"],
-      skills: ["Stakeholder analysis", "Solution assessment", "Business case & NPV", "Non-functional requirements"],
+      skills: ["Stakeholder analysis", "Solution assessment", "Business case & payback", "Non-functional requirements"],
       keyFigures: [
-        { value: "$42.0M", label: "projected net present value" },
-        { value: "2.3 yrs", label: "estimated payback period" },
-        { value: "28", label: "stakeholder groups across 57 sites" },
-        { value: "46%", label: "of planned benefits needed to break even" }
+        { value: "$24.0M", label: "Year 1 investment, released by stage gate" },
+        { value: "$17.8M", label: "annual benefit at full run-rate" },
+        { value: "2.4 yrs", label: "payback, with a 66% return over four years" },
+        { value: "24", label: "stakeholder groups across 57 sites" }
       ],
       problem: "Fragmented medication management processes across many healthcare facilities can create operational inefficiencies, inconsistent workflows, limited system interoperability, and challenges with medication tracking and administration. The network needed an integrated technology solution that could support more standardized medication management, improve operational visibility, and align clinical and technical requirements across its facilities.",
       objective: "To evaluate potential technology solutions, establish a business case for an integrated medication management platform, define stakeholder engagement and implementation requirements, and recommend a delivery approach supported by measurable financial and technical objectives.",
@@ -613,22 +613,21 @@ const portfolioData = {
       ],
       dataSource: "Project scenario assumptions, healthcare network operational requirements, stakeholder analysis inputs, solution evaluation criteria, estimated implementation costs, projected benefits and financial modelling assumptions.",
       analysis: [
-        "Conducted stakeholder analysis across 28 stakeholder groups within a 57-site network of 12 hospitals and 45 clinics.",
+        "Conducted stakeholder analysis across 24 stakeholder groups, held as six segments, within a 57-site network of 12 hospitals and 45 clinics.",
         "Developed a Power-Interest Matrix and RACI framework to clarify stakeholder influence, responsibilities, decision-making authority and engagement needs.",
         "Created a four-phase stakeholder communication plan covering awareness, readiness, go-live and optimization.",
         "Applied problem-to-capability traceability to connect operational challenges with required platform capabilities.",
-        "Ran a five-option solution assessment to evaluate possible approaches and justify the recommendation for an integrated platform.",
-        "Developed a financial business case with projected investment, annual benefits, net present value, payback period and break-even sensitivity.",
+        "Ran a four-option solution assessment to evaluate possible approaches and justify the recommendation for an integrated platform.",
+        "Developed a four-year financial business case with projected investment, phased benefits, net cash position, payback period and return.",
         "Evaluated the suitability of a hybrid Waterfall/Agile SDLC with five governance stage gates.",
         "Defined non-functional requirements covering system availability, scan response time and recovery objectives."
       ],
       findings: [
-        "The network's scale and diversity required coordinated engagement across 28 stakeholder groups and 57 healthcare facilities.",
-        "An integrated platform covering medication, laboratory and imaging was the preferred solution in the five-option evaluation.",
-        "Adding the laboratory and imaging loops cost $4.6 million more in Year 1 and returned $9.5 million a year, because they share one platform layer with the medication loop.",
-        "The financial model projected a Year 1 investment of $28.0 million against $27.3 million in annual benefits.",
-        "The business case showed a projected NPV of $42.0 million and an estimated payback period of 2.3 years.",
-        "Sensitivity analysis showed the business case would break even at about 46% of planned benefits.",
+        "The network's scale and diversity required coordinated engagement across 24 stakeholder groups and 57 healthcare facilities.",
+        "An integrated medication management platform was the preferred solution in the four-option evaluation.",
+        "The financial model projected a Year 1 investment of $24.0 million against $17.8 million in annual benefits at full run-rate, or $14.2 million net of operating cost.",
+        "The program turns cash-positive during Year 3, with an estimated payback of 2.4 years and a 66% return over four years.",
+        "Benefits were phased with the rollout: 40% of full benefit in Year 1, 85% in Year 2 and 100% from Year 3.",
         "The platform needed clearly defined technical requirements, including 99.9% availability, scan response under two seconds and a 30-minute recovery time objective."
       ],
       recommendations: [
@@ -640,7 +639,7 @@ const portfolioData = {
         "Introduce benefits realization tracking to compare projected financial and operational outcomes with actual performance."
       ],
       outcome: "Developed a structured business case and implementation strategy for an integrated closed-loop medication management platform, including stakeholder governance, solution assessment, financial projections, requirements traceability, non-functional requirements and a hybrid implementation roadmap.",
-      impact: "The financial model projected a $42.0 million NPV, $27.3 million in annual benefits and a 2.3-year payback against a $28.0 million Year 1 investment. The project established a financial and operational justification for the platform, with benefits subject to implementation and realization.",
+      impact: "The financial model projected $17.8 million in annual benefits, a cumulative net cash position of $23.1 million by Year 4 and a 2.4-year payback against a $24.0 million Year 1 investment. The project established a financial and operational justification for the platform, with benefits subject to implementation and realization.",
       documents: [
         { label: "Business case (PDF)", file: "" } // e.g. "assets/documents/projects/Closed_Loop_Medication_Platform_Business_Case.pdf"
       ],
