@@ -482,7 +482,8 @@
         "</div>" +
       "</div>" +
       '<div class="container">' +
-        '<figure class="case__cover"><img src="' + esc(asset(p.image)) + '" alt="' + esc(p.imageAlt || "") + '" width="1600" height="1000"></figure>' +
+        (p.gallery && p.gallery.length ? visualsHtml(p.gallery)
+          : '<figure class="case__cover"><img src="' + esc(asset(p.image)) + '" alt="' + esc(p.imageAlt || "") + '" width="1600" height="1000"></figure>') +
         (figures ? '<div class="figures" aria-label="Key figures">' + figures + "</div>" : "") +
         '<div class="case__body">' +
           '<nav class="toc" aria-label="Case study sections"><p class="toc__title">On this page</p><ol>' +
@@ -517,6 +518,116 @@
       }, { rootMargin: "-30% 0px -60% 0px" });
       $all(".case-step").forEach(function (s) { io.observe(s); });
     }
+  }
+
+  /* ---------- project pictures (case-study pages) ----------
+     A large picture with its caption, small buttons to switch picture,
+     and a full-screen viewer with zoom. Pictures come from "gallery" in data.js. */
+  function visualsHtml(items) {
+    var many = items.length > 1;
+    return '<section class="visuals" aria-label="Project pictures" data-visuals>' +
+      '<figure class="visuals__stage">' +
+        '<button class="visuals__open" type="button" data-visual-open>' +
+          '<img class="visuals__img" src="' + esc(asset(items[0].src)) + '" alt="' + esc(items[0].alt || "") + '">' +
+          '<span class="visuals__hint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>Full size</span>' +
+          '<span class="visually-hidden">Open this picture full size</span>' +
+        "</button>" +
+        '<figcaption class="visuals__caption" aria-live="polite">' +
+          (many ? '<span class="visuals__count">1 of ' + items.length + "</span>" : "") +
+          '<span class="visuals__text">' + esc(items[0].caption || "") + "</span>" +
+        "</figcaption>" +
+      "</figure>" +
+      (many ? '<ul class="visuals__thumbs" aria-label="Choose a picture">' + items.map(function (it, i) {
+        return '<li><button class="visuals__thumb" type="button" data-visual="' + i + '" aria-pressed="' + (i === 0) + '">' +
+          '<img src="' + esc(asset(it.src)) + '" alt="" decoding="async">' +
+          '<span class="visually-hidden">Picture ' + (i + 1) + ": " + esc(it.alt || "") + "</span></button></li>";
+      }).join("") + "</ul>" : "") +
+    "</section>";
+  }
+
+  function initVisuals() {
+    var box = $("[data-visuals]");
+    if (!box || !data || !data.projects) return;
+    var slug = body.getAttribute("data-project");
+    var proj = data.projects.filter(function (p) { return p.slug === slug; })[0];
+    var items = (proj && proj.gallery) || [];
+    if (!items.length) return;
+    var current = 0;
+    var img = $(".visuals__img", box), text = $(".visuals__text", box), count = $(".visuals__count", box);
+    var thumbs = $all(".visuals__thumb", box);
+    // very wide pictures (process maps) get a wider frame, so they are not lost in white space
+    function fitFrame() {
+      if (!img.naturalWidth) return;
+      var ratio = img.naturalWidth / img.naturalHeight;
+      img.parentNode.style.aspectRatio = String(Math.max(16 / 9, Math.min(ratio, 3.4)));
+    }
+    img.addEventListener("load", fitFrame);
+    if (img.complete) fitFrame();
+
+    function show(i) {
+      current = (i + items.length) % items.length;
+      var it = items[current];
+      img.src = asset(it.src); img.alt = it.alt || "";
+      text.textContent = it.caption || "";
+      if (count) count.textContent = (current + 1) + " of " + items.length;
+      thumbs.forEach(function (t, k) { t.setAttribute("aria-pressed", String(k === current)); });
+      if (viewer) paint();
+    }
+    thumbs.forEach(function (t) { t.addEventListener("click", function () { show(+t.getAttribute("data-visual")); }); });
+
+    // full-screen viewer
+    var viewer = null, zoomed = false, vImg, vCap, vCount, vZoom, vScroll;
+    function paint() {
+      var it = items[current];
+      vImg.src = asset(it.src); vImg.alt = it.alt || "";
+      vCap.textContent = it.caption || "";
+      if (vCount) vCount.textContent = (current + 1) + " of " + items.length;
+      setZoom(false);
+    }
+    function setZoom(on) {
+      zoomed = on;
+      viewer.classList.toggle("is-zoomed", on);
+      vZoom.textContent = on ? "Fit" : "Zoom";
+      vZoom.setAttribute("aria-pressed", String(on));
+      vScroll.scrollTop = 0; vScroll.scrollLeft = 0;
+    }
+    function build() {
+      viewer = document.createElement("dialog");
+      viewer.className = "shot-viewer";
+      viewer.setAttribute("aria-label", "Project picture");
+      var many = items.length > 1;
+      viewer.innerHTML =
+        '<div class="shot-viewer__bar">' +
+          '<p class="shot-viewer__title">' + esc(proj.shortTitle || proj.title) + (many ? ' <span class="shot-viewer__count"></span>' : "") + "</p>" +
+          '<div class="shot-viewer__tools">' +
+            (many ? '<button class="icon-btn" type="button" data-step="-1" aria-label="Previous picture" title="Previous picture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>' +
+                    '<button class="icon-btn" type="button" data-step="1" aria-label="Next picture" title="Next picture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>' : "") +
+            '<button class="btn btn--ghost btn--small shot-viewer__zoom" type="button" aria-pressed="false">Zoom</button>' +
+            '<button class="btn btn--outline btn--small shot-viewer__close" type="button">Close</button>' +
+          "</div>" +
+        "</div>" +
+        '<div class="shot-viewer__scroll" tabindex="0"><img class="shot-viewer__img" alt=""></div>' +
+        '<p class="shot-viewer__caption"></p>';
+      body.appendChild(viewer);
+      vImg = $(".shot-viewer__img", viewer); vCap = $(".shot-viewer__caption", viewer);
+      vCount = $(".shot-viewer__count", viewer); vZoom = $(".shot-viewer__zoom", viewer); vScroll = $(".shot-viewer__scroll", viewer);
+      $(".shot-viewer__close", viewer).addEventListener("click", function () { viewer.close(); });
+      vZoom.addEventListener("click", function () { setZoom(!zoomed); });
+      vImg.addEventListener("click", function () { setZoom(!zoomed); });
+      $all("[data-step]", viewer).forEach(function (b) { b.addEventListener("click", function () { show(current + (+b.getAttribute("data-step"))); }); });
+      viewer.addEventListener("keydown", function (e) {
+        if (items.length > 1 && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !zoomed) { e.preventDefault(); show(current + (e.key === "ArrowRight" ? 1 : -1)); }
+      });
+      viewer.addEventListener("click", function (e) { if (e.target === viewer || e.target === vScroll) viewer.close(); });
+      viewer.addEventListener("close", function () { root.classList.remove("shot-open"); });
+    }
+    $("[data-visual-open]", box).addEventListener("click", function () {
+      if (!window.HTMLDialogElement) { window.open(asset(items[current].src), "_blank", "noopener"); return; }
+      if (!viewer) build();
+      paint();
+      root.classList.add("shot-open");
+      viewer.showModal();
+    });
   }
 
   function filesHtml(p) {
@@ -731,6 +842,7 @@
   initFirstScreen();
   initScrollTop();
   initResumeViewer();
+  initVisuals();
   initCursorGlow();
   initForm();
   $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

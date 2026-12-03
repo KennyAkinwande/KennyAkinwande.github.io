@@ -277,12 +277,12 @@ const portfolioData = {
     {
       step: "Engage the right people",
       text: "Interviews, discovery sessions and workshops with clinical, administrative and technical stakeholders.",
-      evidence: "Power-Interest matrix and RACI across 28 stakeholder groups."
+      evidence: "Power-Interest matrix and RACI across 24 stakeholder groups."
     },
     {
       step: "Map the current process",
       text: "Document how work really flows today, including handoffs and where things wait.",
-      evidence: "AS-IS swimlanes covering 5 actors in prior authorization."
+      evidence: "AS-IS and TO-BE swimlanes for pharmacy order-to-delivery and regional surveillance reporting."
     },
     {
       step: "Analyse the data",
@@ -297,7 +297,7 @@ const portfolioData = {
     {
       step: "Recommend and measure",
       text: "Requirements, user stories and acceptance criteria, then KPIs to show whether the change worked.",
-      evidence: "UAT planning, sign-off, and KPIs such as first-pass approval rate."
+      evidence: "A 72-requirement BRD prioritized with MoSCoW, UAT planning, and KPIs such as on-time delivery rate."
     }
   ],
 
@@ -319,8 +319,9 @@ const portfolioData = {
      To add a project: copy a block below, give it a new slug, then copy
      any file in /projects/ and change data-project="..." to the new slug.
 
-     image:      put your screenshot in assets/images/projects/ and
-                 keep the same file name (or change the path here).
+     image:      the card cover in assets/images/projects/ (1600 x 1000).
+     gallery:    the pictures on the case-study page, in order. Each has
+                 src (file in assets/images/projects/gallery/), alt and caption.
      documents:  add files to assets/documents/projects/ and fill in
                  "file". Items with an empty "file" are hidden.
      ------------------------------------------------------------------ */
@@ -331,8 +332,11 @@ const portfolioData = {
       shortTitle: "Patient No-Show Analysis",
       categories: ["Data Analysis", "Business Analysis", "Process Improvement"],
       role: "Healthcare Data Analyst / Business Analyst",
-      image: "assets/images/projects/patient-no-show-analysis-thumbnail.png",
-      imageAlt: "Cover for the Patient No-Show Analysis project showing a 24.3% no-show rate",
+      image: "assets/images/projects/patient-no-show-analysis-thumbnail.webp",
+      imageAlt: "Cover for the Patient No-Show Analysis project: a 24.3% no-show rate beside the Excel dashboard",
+      gallery: [
+        { src: "assets/images/projects/gallery/no-show-dashboard.webp", alt: "Excel dashboard showing a 24.3% no-show rate across 1,951 appointments, with breakdowns by country, branch, specialty, age, gender and wait time", caption: "Interactive Excel dashboard: no-show rates by country, branch, specialty, age group, gender and booking lead time, with slicers for each filter." }
+      ],
       summary: "An exploratory healthcare data analysis of appointment attendance across 8 countries, 6 clinics and 7 specialties, using Advanced Excel to find no-show patterns, assess reminder effectiveness and recommend ways to improve appointment use and scheduling.",
       tools: ["Microsoft Excel", "Power Query", "Pivot Tables", "Pivot Charts", "Excel formulas", "Data Validation", "Interactive Dashboards"],
       skills: ["Data cleaning & validation", "Segmentation analysis", "KPI analysis", "Recommendations"],
@@ -386,8 +390,14 @@ const portfolioData = {
       shortTitle: "Immunization Program Performance",
       categories: ["Data Analysis", "Healthcare Analytics", "Research"],
       role: "Healthcare Data Analyst / Research Analyst",
-      image: "assets/images/projects/immunization-program-performance-thumbnail.png",
-      imageAlt: "Cover for the Immunization Program Performance project showing 34.4 million doses analysed",
+      image: "assets/images/projects/immunization-program-performance-thumbnail.webp",
+      imageAlt: "Cover for the Immunization Program Performance project: 34.4 million doses beside a PostgreSQL query",
+      gallery: [
+        { src: "assets/images/projects/gallery/immunization-q1-top-vaccines.webp", alt: "SQL query and pgAdmin result ranking nine vaccines by total doses, led by Influenza at 5.69 million", caption: "Question 1: SUM and GROUP BY rank the vaccines. Influenza leads with 5.69M doses, ahead of COVID-19." },
+        { src: "assets/images/projects/gallery/immunization-q4-bcg-gap.webp", alt: "SQL query isolating the lowest-volume vaccine, BCG, at 2,025,000 doses", caption: "Question 4: ORDER BY with LIMIT 1 isolates BCG as the gap, at about a third of Influenza volume." },
+        { src: "assets/images/projects/gallery/immunization-q3-regions.webp", alt: "SQL query using HAVING to list regions above 500,000 doses, led by Southeast Asia", caption: "Question 3: HAVING filters regions after aggregation. Every region clears 500K; Southeast Asia leads with 15.6M." },
+        { src: "assets/images/projects/gallery/immunization-insights.webp", alt: "Four insights from the analysis: protect strong programmes, BCG is the red flag, totals are not coverage, and data quality shapes every answer", caption: "Synthesis: the four insights carried into the reporting brief." }
+      ],
       summary: "A SQL analysis of immunization program performance across 20 Asian countries from 2022 to 2024: querying, validating, aggregating and comparing vaccination data to inform public health planning and a Ministry of Health reporting brief.",
       tools: ["PostgreSQL", "SQL", "SQL Joins", "Aggregate Functions", "Filtering", "Data Validation Queries"],
       skills: ["Relational querying", "Data validation", "Comparative analysis", "Evidence-based reporting"],
@@ -440,13 +450,20 @@ const portfolioData = {
       shortTitle: "Sales Performance Dashboard",
       categories: ["Business Intelligence", "Data Analysis", "Performance Reporting"],
       role: "Business Intelligence Analyst / Data Analyst",
-      image: "assets/images/projects/sales-performance-dashboard-thumbnail.png",
-      imageAlt: "Cover for the Sales Performance Dashboard project showing a star-schema data model",
+      image: "assets/images/projects/sales-performance-dashboard-thumbnail.webp",
+      imageAlt: "Cover for the Sales Performance Dashboard project: 3,000 records beside the Power BI executive summary",
+      gallery: [
+        { src: "assets/images/projects/gallery/sales-dashboard-1.webp", alt: "Power BI executive summary with revenue, profit, margin, return rate and rating cards, a monthly trend and top products, regions and sales reps", caption: "Executive summary: five KPI cards, the monthly revenue and profit trend, and top products, regions and reps." },
+        { src: "assets/images/projects/gallery/sales-dashboard-2.webp", alt: "Power BI page showing revenue by product, revenue against profit margin, and returns by region and channel", caption: "Sales analysis I: products and profit, with a revenue-versus-margin scatter and a returns matrix by region and channel." },
+        { src: "assets/images/projects/gallery/sales-dashboard-3.webp", alt: "Power BI page showing sales rep performance, revenue by country on a map, and revenue by channel", caption: "Sales analysis II: people and places, with a rep performance table, a revenue map and channel comparison." },
+        { src: "assets/images/projects/gallery/sales-dashboard-4.webp", alt: "Power BI recommendation page listing five prioritized actions for leadership", caption: "Recommendation page: the KPI recap and the five prioritized actions written for leadership." }
+      ],
       summary: "A Power BI project that turned raw sales data into an interactive four-page performance dashboard, through data cleaning, star-schema modelling, DAX measures and visual design, to support management decision-making.",
       tools: ["Microsoft Power BI", "Power Query", "DAX", "Data Modelling", "Star Schema", "Microsoft Excel"],
       skills: ["Data modelling", "DAX measures", "KPI analysis", "Dashboard design"],
       keyFigures: [
         { value: "~3,000", label: "records cleaned and transformed in Power Query" },
+        { value: "$10.74M", label: "revenue reported, at a 40.1% profit margin" },
         { value: "4", label: "interactive dashboard pages" },
         { value: "5", label: "prioritized recommendations for leadership" }
       ],
@@ -491,62 +508,69 @@ const portfolioData = {
       links: { github: "", dashboard: "" }
     },
     {
-      slug: "prior-authorization-process-redesign",
-      title: "Healthcare Prior Authorization Process Redesign & Workflow Optimization",
-      shortTitle: "Prior Authorization Process Redesign",
-      categories: ["Business Analysis", "Process Improvement", "Healthcare Operations"],
+      slug: "pharmacy-delivery-process-improvement",
+      title: "Pharmacy Drug Delivery Process Improvement: Gap Analysis, Process Mapping & Requirements",
+      shortTitle: "Pharmacy Delivery Process Improvement",
+      categories: ["Business Analysis", "Process Improvement", "Requirements Analysis"],
       role: "Healthcare Business Analyst / Business Process Improvement Analyst",
-      image: "assets/images/projects/prior-authorization-process-redesign-thumbnail.png",
-      imageAlt: "Cover for the Prior Authorization Process Redesign project showing a five-lane swimlane diagram",
-      summary: "Analysis and redesign of prior authorization workflows for a hospital network in the United States, Canada and the United Kingdom, examining handoffs between hospitals, insurers and clinical reviewers to find what was driving authorization delays and surgery cancellations.",
-      tools: ["Draw.io", "Microsoft Visio", "Lucidchart", "Microsoft Excel", "Business Process Mapping", "Root Cause Analysis Documentation"],
-      skills: ["AS-IS / TO-BE mapping", "Gap analysis", "Root cause analysis", "KPI definition"],
+      image: "assets/images/projects/pharmacy-delivery-process-improvement-thumbnail.webp",
+      imageAlt: "Cover for the Pharmacy Delivery Process Improvement project: a 7-day delivery time beside the AS-IS swimlane map with pain points marked in red",
+      gallery: [
+        { src: "assets/images/projects/gallery/pharmacy-process-as-is.webp", alt: "AS-IS swimlane process map across patient, pharmacy staff and delivery personnel, with red borders marking the pain-point steps", caption: "AS-IS swimlane map: orders recorded in a file by whoever is free, stock checked by hand, delivery arranged by phone and email, and no proof of delivery. Red borders mark the pain points.", wide: true },
+        { src: "assets/images/projects/gallery/pharmacy-process-to-be.webp", alt: "TO-BE swimlane process map across patient, order system, pharmacy staff, pharmacist and delivery personnel", caption: "TO-BE swimlane map: one validated order record, a live stock check at capture, a pharmacist check with a recorded outcome, daily delivery runs and electronic proof of delivery.", wide: true },
+        { src: "assets/images/projects/gallery/pharmacy-gap-analysis.webp", alt: "Gap analysis matrix comparing current and desired states across nine focus areas, with the gap and an action plan for each", caption: "Gap analysis matrix: nine focus areas, from delivery lead time to performance measurement, each with its gap and action plan." },
+        { src: "assets/images/projects/gallery/pharmacy-fishbone.webp", alt: "Fishbone diagram of the causes of slow, error-prone and untracked deliveries, grouped under man, method, measurement, machine, material and environment", caption: "Fishbone diagram: the causes of slow delivery, capture errors and poor visibility, grouped under six categories." },
+        { src: "assets/images/projects/gallery/pharmacy-five-whys.webp", alt: "5 Whys analysis leading to the root cause: fragmented records, manual coordination, no standard capture process and no performance data", caption: "5 Whys: the delays trace back to fragmented records, manual coordination, no standard capture process and no performance data." }
+      ],
+      summary: "Analysis and redesign of a community pharmacy's home-delivery service, from order intake to confirmed delivery: a gap analysis, root cause analysis, AS-IS and TO-BE process maps, and a Business Requirements Document with 72 prioritized requirements.",
+      tools: ["Draw.io", "Microsoft Word", "Microsoft Excel", "Business Process Mapping", "Business Requirements Document", "MoSCoW Prioritization"],
+      skills: ["Gap analysis", "AS-IS / TO-BE mapping", "Root cause analysis", "Requirements & MoSCoW"],
       keyFigures: [
-        { value: "5", label: "actors mapped in AS-IS swimlanes" },
-        { value: "8", label: "operational and technology pain points found" },
-        { value: "9", label: "focus areas covered by the gap analysis" },
-        { value: "70%", label: "of patients in the network use private insurance" }
+        { value: "7 days", label: "for routine deliveries, against a 3-working-day target" },
+        { value: "12%", label: "of orders had capture errors, against a 2% target" },
+        { value: "40%", label: "of orders had a status staff could see, against 100%" },
+        { value: "72", label: "requirements in the BRD, 45 of them Must Have" }
       ],
-      problem: "Prior authorization can create significant administrative bottlenecks, especially when documentation is incomplete, communication between stakeholders is fragmented, review queues are understaffed, or authorization systems fail to give timely updates. In this project scenario, these challenges contributed to delayed approvals and authorization-related surgery cancellations. About 70% of patients in the network used private insurance, making authorization workflow efficiency a significant operational concern.",
-      objective: "To evaluate the existing prior authorization process, identify root causes of delays and cancellations, redesign workflows, and recommend operational and technology improvements that strengthen authorization turnaround times and coordination between clinical and administrative teams.",
+      problem: "The pharmacy's routine home-delivery service was falling short of its own standard. Routine orders took up to 7 days against a 3-day target, 12% of orders had capture errors, and staff could see the status of only 40% of orders. Orders arrived by email, online and telephone into a file, stock was checked by hand after the order was recorded, delivery was arranged by calls and email with no proof of delivery, and patients phoned repeatedly for updates, interrupting dispensing work.",
+      objective: "To deliver routine orders within 3 working days, reduce capture errors to 2% or less, give staff a live status for every order, cut patient status calls by at least half, and give management a weekly KPI report from go-live.",
       methodology: [
-        "AS-IS and TO-BE Process Mapping",
-        "Swimlane Workflow Modelling",
-        "Stakeholder and Process Analysis",
-        "Gap Analysis",
-        "Fishbone (Ishikawa) Analysis",
-        "5 Whys Root Cause Analysis",
-        "Requirements Analysis",
-        "Solution Design and KPI Definition"
+        "Gap analysis across 9 focus areas",
+        "Fishbone (Ishikawa) analysis",
+        "5 Whys root cause analysis",
+        "AS-IS and TO-BE swimlane process mapping in Draw.io",
+        "Stakeholder analysis",
+        "Option analysis",
+        "Business Requirements Document (BRD)",
+        "MoSCoW prioritization"
       ],
-      dataSource: "Project scenario inputs, stakeholder and process information, authorization workflow requirements, and operational assumptions for a multi-country hospital network.",
+      dataSource: "Project brief baselines for the pharmacy's routine home-delivery service (delivery lead time, order capture errors, order status visibility and patient status calls), with stakeholder and process information.",
       analysis: [
-        "Developed AS-IS swimlane process maps covering the five key actors in the prior authorization process.",
-        "Analyzed authorization workflows across the United States, Canada and the United Kingdom to identify process variations and coordination challenges.",
-        "Conducted gap analysis across nine focus areas and identified eight major operational and technology pain points.",
-        "Applied Fishbone and 5 Whys techniques to investigate the causes of authorization-related surgery cancellations.",
-        "Evaluated documentation practices, portal reliability, AI-assisted rejection processes, review queue capacity and communication handoffs.",
-        "Identified the absence of standardized documentation and pre-submission review as root causes within the hospital's operational control.",
-        "Designed a TO-BE workflow with pre-submission validation, request tracking, automated retry, authorization-linked surgery booking and online peer-to-peer scheduling."
+        "Compared the current and desired states across nine focus areas, from delivery lead time and order capture to returns and performance measurement, with an action plan for each gap.",
+        "Grouped the causes of the delays under six fishbone categories, then used 5 Whys to trace them to a single root cause.",
+        "Mapped the AS-IS order-to-delivery process across patient, pharmacy staff and delivery personnel in Draw.io, marking each pain point.",
+        "Designed a TO-BE process with an order system and pharmacist lane: one validated order record, a live stock check at capture, a recorded clinical check outcome and electronic proof of delivery.",
+        "Analyzed 12 stakeholder groups and compared three solution options: process fixes only, process fixes with an integrated order management system, and outsourced delivery.",
+        "Wrote a BRD with 9 business, 34 functional, 18 non-functional and 11 stakeholder requirements, each prioritized with MoSCoW."
       ],
       findings: [
-        "Identified eight significant process pain points affecting authorization efficiency and operational coordination.",
-        "Inconsistent documentation and the absence of a standardized pre-submission review created avoidable authorization delays.",
-        "Silent portal failures and limited request-status visibility weakened tracking and follow-up.",
-        "False AI-assisted rejections and understaffed review queues introduced additional barriers to timely authorization.",
-        "Fragmented communication between clinical, administrative and payer stakeholders contributed to process delays."
+        "The root cause was fragmented records, manual coordination, no standard capture process and no performance data, not any single step.",
+        "Orders and stock were not connected, so shortages were found late and details were re-keyed.",
+        "60% of orders were untracked, so staff lost time locating orders and patients got uncertain answers.",
+        "There was no closed loop for complaints and returns, and no baseline to show which changes would add the most value.",
+        "Only process fixes combined with an integrated order management system addressed every root cause."
       ],
       recommendations: [
-        "Introduce standardized pre-submission documentation checklists and mandatory review processes.",
-        "Implement centralized authorization request tracking with automated status notifications and retry for failed submissions.",
-        "Establish authorization-linked surgery booking workflows to improve scheduling visibility and coordination.",
-        "Introduce online peer-to-peer scheduling to ease communication between clinical reviewers and payer representatives.",
-        "Monitor first-pass approval rates, average days to decision, and authorization-related operating room cancellations."
+        "Adopt process standardization plus an integrated order management system (Option B).",
+        "Capture every order once in a validated form, matched to the patient and prescription record, with a live stock check.",
+        "Require a pharmacist outcome (approve, query prescriber or reject) before any order is picked, with sign-off recorded.",
+        "Send automatic SMS or email updates at each patient-facing status, with a tracking link and recorded consent.",
+        "Run fixed daily delivery runs with a driver route list, cold-chain markers and electronic proof of delivery.",
+        "Measure a baseline, then roll out the Must Have requirements first and track progress in a weekly KPI report from go-live."
       ],
-      outcome: "Developed AS-IS and TO-BE swimlane workflows, completed root cause and gap analyses, and proposed a redesigned prior authorization process supported by operational controls, technology enhancements and measurable performance indicators.",
-      impact: "Established a structured improvement roadmap aimed at reducing avoidable authorization delays, improving administrative coordination, strengthening documentation quality and minimizing authorization-related surgery cancellations. The proposed improvements were defined with measurable KPIs; actual post-implementation results were not provided.",
+      outcome: "Delivered a gap analysis matrix, fishbone and 5 Whys analysis, AS-IS and TO-BE process maps and a full Business Requirements Document with 72 MoSCoW-prioritized requirements, recommending process standardization plus an integrated order management system.",
+      impact: "Delivering the Must Have requirements is expected to bring routine delivery within 3 working days, cut capture errors to 2% or less, give staff a live status for every order and at least halve patient status calls. These are targets for the proposed solution; post-implementation results were not part of the project.",
       documents: [
-        { label: "Process analysis (PDF)", file: "" } // e.g. "assets/documents/projects/Prior_Authorization_Process_Analysis.pdf"
+        { label: "Business Requirements Document (PDF)", file: "" } // e.g. "assets/documents/projects/Pharmacy_Delivery_BRD.pdf"
       ],
       links: { github: "", dashboard: "" }
     },
@@ -556,16 +580,21 @@ const portfolioData = {
       shortTitle: "Closed-Loop Medication Platform",
       categories: ["Business Analysis", "Healthcare Technology", "Digital Transformation", "Project Management"],
       role: "Healthcare Business Analyst / Digital Transformation Business Analyst",
-      image: "assets/images/projects/closed-loop-medication-platform-thumbnail.png",
-      imageAlt: "Cover for the Closed-Loop Medication Platform project showing a $42.0 million projected NPV",
+      image: "assets/images/projects/closed-loop-medication-platform-thumbnail.webp",
+      imageAlt: "Cover for the Closed-Loop Medication Platform project: a $24.0 million Year 1 investment beside the cumulative cash chart",
+      gallery: [
+        { src: "assets/images/projects/gallery/medication-business-case.webp", alt: "Business case summary: $24.0M Year 1 investment, $17.8M annual benefit, $14.2M net annual benefit and a 2.4-year payback, with a cumulative net cash chart", caption: "Business case: $24.0M in Year 1, $17.8M a year at full run-rate, cash-positive during Year 3 and +$23.1M by Year 4." },
+        { src: "assets/images/projects/gallery/medication-closed-loop.webp", alt: "Diagram of the closed loop: prescribe, verify, dispense and administer, with the record returning to the ordering system", caption: "The recommended design: each of the four steps checks the one before it, and the dose record closes the loop." },
+        { src: "assets/images/projects/gallery/medication-stakeholder-matrix.webp", alt: "Power-interest stakeholder matrix placing 24 stakeholder groups in four quadrants", caption: "Stakeholder analysis matrix: 24 groups placed by power and interest, with 17 managed closely." }
+      ],
       summary: "A business case and implementation strategy for an integrated closed-loop medication management platform across a 57-site network of 12 hospitals and 45 clinics, covering stakeholder analysis, solution assessment, financial modelling, requirements traceability and delivery planning.",
       tools: ["Microsoft Excel", "Microsoft PowerPoint", "Stakeholder Analysis Matrix", "Power-Interest Matrix", "RACI Matrix", "Requirements Traceability Matrix", "Business Case and Financial Modelling"],
-      skills: ["Stakeholder analysis", "Solution assessment", "Business case & NPV", "Non-functional requirements"],
+      skills: ["Stakeholder analysis", "Solution assessment", "Business case & payback", "Non-functional requirements"],
       keyFigures: [
-        { value: "$42.0M", label: "projected net present value" },
-        { value: "2.3 yrs", label: "estimated payback period" },
-        { value: "28", label: "stakeholder groups across 57 sites" },
-        { value: "46%", label: "of planned benefits needed to break even" }
+        { value: "$24.0M", label: "Year 1 investment, released by stage gate" },
+        { value: "$17.8M", label: "annual benefit at full run-rate" },
+        { value: "2.4 yrs", label: "payback, with a 66% return over four years" },
+        { value: "24", label: "stakeholder groups across 57 sites" }
       ],
       problem: "Fragmented medication management processes across many healthcare facilities can create operational inefficiencies, inconsistent workflows, limited system interoperability, and challenges with medication tracking and administration. The network needed an integrated technology solution that could support more standardized medication management, improve operational visibility, and align clinical and technical requirements across its facilities.",
       objective: "To evaluate potential technology solutions, establish a business case for an integrated medication management platform, define stakeholder engagement and implementation requirements, and recommend a delivery approach supported by measurable financial and technical objectives.",
@@ -584,21 +613,21 @@ const portfolioData = {
       ],
       dataSource: "Project scenario assumptions, healthcare network operational requirements, stakeholder analysis inputs, solution evaluation criteria, estimated implementation costs, projected benefits and financial modelling assumptions.",
       analysis: [
-        "Conducted stakeholder analysis across 28 stakeholder groups within a 57-site network of 12 hospitals and 45 clinics.",
+        "Conducted stakeholder analysis across 24 stakeholder groups, held as six segments, within a 57-site network of 12 hospitals and 45 clinics.",
         "Developed a Power-Interest Matrix and RACI framework to clarify stakeholder influence, responsibilities, decision-making authority and engagement needs.",
-        "Created a four-phase stakeholder communication plan covering awareness, alignment, consultation and implementation readiness.",
+        "Created a four-phase stakeholder communication plan covering awareness, readiness, go-live and optimization.",
         "Applied problem-to-capability traceability to connect operational challenges with required platform capabilities.",
-        "Ran a five-option solution assessment to evaluate possible approaches and justify the recommendation for an integrated platform.",
-        "Developed a financial business case with projected investment, annual benefits, net present value, payback period and break-even sensitivity.",
+        "Ran a four-option solution assessment to evaluate possible approaches and justify the recommendation for an integrated platform.",
+        "Developed a four-year financial business case with projected investment, phased benefits, net cash position, payback period and return.",
         "Evaluated the suitability of a hybrid Waterfall/Agile SDLC with five governance stage gates.",
         "Defined non-functional requirements covering system availability, scan response time and recovery objectives."
       ],
       findings: [
-        "The network's scale and diversity required coordinated engagement across 28 stakeholder groups and 57 healthcare facilities.",
-        "An integrated medication management platform was the preferred solution in the five-option evaluation.",
-        "The financial model projected a Year 1 investment of $28.0 million against $27.3 million in annual benefits.",
-        "The business case showed a projected NPV of $42.0 million and an estimated payback period of 2.3 years.",
-        "Sensitivity analysis showed the business case would break even at about 46% of planned benefits.",
+        "The network's scale and diversity required coordinated engagement across 24 stakeholder groups and 57 healthcare facilities.",
+        "An integrated medication management platform was the preferred solution in the four-option evaluation.",
+        "The financial model projected a Year 1 investment of $24.0 million against $17.8 million in annual benefits at full run-rate, or $14.2 million net of operating cost.",
+        "The program turns cash-positive during Year 3, with an estimated payback of 2.4 years and a 66% return over four years.",
+        "Benefits were phased with the rollout: 40% of full benefit in Year 1, 85% in Year 2 and 100% from Year 3.",
         "The platform needed clearly defined technical requirements, including 99.9% availability, scan response under two seconds and a 30-minute recovery time objective."
       ],
       recommendations: [
@@ -610,9 +639,77 @@ const portfolioData = {
         "Introduce benefits realization tracking to compare projected financial and operational outcomes with actual performance."
       ],
       outcome: "Developed a structured business case and implementation strategy for an integrated closed-loop medication management platform, including stakeholder governance, solution assessment, financial projections, requirements traceability, non-functional requirements and a hybrid implementation roadmap.",
-      impact: "The financial model projected a $42.0 million NPV, $27.3 million in annual benefits and a 2.3-year payback against a $28.0 million Year 1 investment. The project established a financial and operational justification for the platform, with benefits subject to implementation and realization.",
+      impact: "The financial model projected $17.8 million in annual benefits, a cumulative net cash position of $23.1 million by Year 4 and a 2.4-year payback against a $24.0 million Year 1 investment. The project established a financial and operational justification for the platform, with benefits subject to implementation and realization.",
       documents: [
         { label: "Business case (PDF)", file: "" } // e.g. "assets/documents/projects/Closed_Loop_Medication_Platform_Business_Case.pdf"
+      ],
+      links: { github: "", dashboard: "" }
+    },
+    {
+      slug: "regional-health-surveillance",
+      title: "Regional Digital Health Surveillance: Business Analysis & Business Case",
+      shortTitle: "Regional Health Surveillance",
+      categories: ["Business Analysis", "Digital Health", "Business Case", "Agile Delivery"],
+      role: "Healthcare Business Analyst / Digital Health Business Analyst",
+      image: "assets/images/projects/regional-health-surveillance-thumbnail.webp",
+      imageAlt: "Cover for the Regional Health Surveillance project: a 4.9-year payback beside the cumulative cash flow chart",
+      gallery: [
+        { src: "assets/images/projects/gallery/surveillance-cash-flow.webp", alt: "Line chart of cumulative cash flow over five years, undiscounted and discounted at 8%. The undiscounted line reaches +£0.18m at Year 5, a payback of about 4.9 years, while the discounted line ends at an NPV of -£1.30m", caption: "Business case: cumulative cash flow, undiscounted and discounted at 8%. Payback lands at about 4.9 years, but the NPV is -£1.30m, so the recommendation is a phased, gated pilot." },
+        { src: "assets/images/projects/gallery/surveillance-process-as-is.webp", alt: "AS-IS swimlane map of priority surveillance reporting across patient, facility staff, laboratory, district office, national agency and officials, with red borders marking pain points", caption: "AS-IS swimlane map: reports are recorded on paper, re-keyed, checked by hand and sent through many channels. Red borders mark the pain points (35% re-keyed, 78% complete, 62% on time).", wide: true },
+        { src: "assets/images/projects/gallery/surveillance-process-to-be.webp", alt: "TO-BE swimlane map of governed, offline-capable surveillance reporting, with digital steps in blue and human review steps in purple", caption: "TO-BE swimlane map: one report ID from capture, checks at the source, an offline queue, lab results matched by ID, and a person reviewing every alert and regional release.", wide: true },
+        { src: "assets/images/projects/gallery/surveillance-fishbone.webp", alt: "Fishbone diagram of the causes of late, incomplete and duplicated surveillance reports, grouped under man, method, measurement, machine, material and environment", caption: "Fishbone analysis: the causes of late, incomplete and duplicated reports, from re-keying and missing report IDs to weak connectivity and power cuts." }
+      ],
+      summary: "A business analysis and five-year business case for a regional digital health and climate-resilience initiative across 11 Southeast Asian countries, connecting health facilities, laboratories and public-health agencies so that priority surveillance reports arrive on time, complete and once.",
+      tools: ["Draw.io", "Jira", "Microsoft Excel", "Microsoft Word", "BABOK techniques", "Five Case Model", "NPV and IRR analysis", "MoSCoW prioritization"],
+      skills: ["AS-IS / TO-BE mapping", "Root cause analysis", "Requirements (BRD)", "Business case & NPV", "Agile backlog"],
+      keyFigures: [
+        { value: "62%", label: "of priority reports arrived on time at baseline, against a 90% target" },
+        { value: "11", label: "countries scored for readiness and placed in three onboarding waves" },
+        { value: "4.9 yrs", label: "payback, with an NPV of -£1.30m at an 8% discount rate" },
+        { value: "26", label: "user stories and 121 story points planned in Jira" }
+      ],
+      problem: "Health facilities across the region sent priority surveillance reports through national platforms, spreadsheets, email, telephone and paper. In the baseline sample only 62% of reports reached the national agency on time and only 78% had every mandatory field; 12% needed duplicate checks and 35% were keyed in a second time. There was no shared report ID or status view, and connectivity cuts, power cuts and climate events such as typhoons stopped reporting in some facilities.",
+      objective: "To assess, justify and define a secure, interoperable and climate-resilient digital health capability that improves public-health reporting and decision support, while respecting national data authority, data protection law and differences in country readiness.",
+      methodology: [
+        "Document analysis and elicitation planning",
+        "Stakeholder register, power-interest grid and RACI",
+        "SWOT, PESTLE, McKinsey 7S, Fishbone and 5 Whys",
+        "Country readiness scoring from dated public sources",
+        "AS-IS and TO-BE swimlane process modelling",
+        "Gap analysis",
+        "Business Requirements Document with MoSCoW prioritization",
+        "Risk analysis (likelihood × impact)",
+        "Five Case Model business case: ROI, NPV, IRR, payback and sensitivity",
+        "Agile planning with Scrum in Jira"
+      ],
+      dataSource: "A project brief with illustrative baselines and planning assumptions, plus dated public sources (World Bank, ITU, WHO, UN DESA and national ministries) for each country's connectivity, power, digital health, funding and workforce indicators.",
+      analysis: [
+        "Mapped the current reporting process and a future design in AS-IS and TO-BE swimlane maps, marking each pain point.",
+        "Traced the root causes with SWOT, PESTLE, McKinsey 7S, Fishbone and 5 Whys, then tested them against the evidence.",
+        "Scored 11 countries on five readiness indicators and grouped them into three onboarding waves, with one country deferred.",
+        "Wrote a Business Requirements Document with 26 functional and 17 non-functional requirements, prioritized with MoSCoW.",
+        "Built a risk register of 16 risks scored by likelihood and impact, each with a control and an owner.",
+        "Modelled a five-year business case at an 8% discount rate under two CAPEX figures, because the brief's cost lines did not add up to its stated total.",
+        "Turned the requirements into a Jira backlog of 8 epics and 26 user stories (121 points) and planned three two-week sprints."
+      ],
+      findings: [
+        "Readiness was not equal: four countries could onboard early, three needed support and three had to build foundations first.",
+        "The root cause was not only technology. Different systems, standards, rules and funding, and the lack of a shared report ID, made reports late.",
+        "The TO-BE design removes the main pain points: each report is captured once with a unique ID, checked at the source, works offline, links lab results and keeps a person in control of every alert.",
+        "At the component-based £6.2m CAPEX, the five-year ROI was 1.7%, payback 4.9 years, NPV -£1,304,095 and IRR 0.8%.",
+        "At the brief's stated £5.2m, the case was marginal: NPV -£304,095 and IRR 6.1%."
+      ],
+      recommendations: [
+        "Approve a phased, gated investment rather than a single release of the full CAPEX.",
+        "Fund mobilisation and a pilot in two countries (30 facilities, 6 laboratories and 2 national agencies), including remote sites with poor connectivity.",
+        "Release later funding only when each stage gate shows evidence: signed data-sharing agreements, measured baselines, pilot KPIs and a security assessment.",
+        "Strengthen the benefits case by at least £403,000 a year before Gate 1, with a named owner for each benefit and an agreed cost-sharing formula.",
+        "Start low-cost readiness support for later-wave countries now, so each can pass the onboarding gate when its turn comes."
+      ],
+      outcome: "Delivered a full business analysis report: process maps, root cause and readiness analysis, a gap analysis, a Business Requirements Document, a risk register, a five-year business case and a three-sprint Jira backlog, ending in a phased, gated recommendation.",
+      impact: "Gave decision-makers an evidence-based view of a weak financial case and a way to proceed safely: test the design in a gated pilot, measure real baselines and release money only when each phase proves its value. All baselines and financial figures were illustrative planning assumptions from the brief.",
+      documents: [
+        { label: "Business analysis report (PDF)", file: "" } // e.g. "assets/documents/projects/Regional_Health_Surveillance_Business_Analysis.pdf"
       ],
       links: { github: "", dashboard: "" }
     }

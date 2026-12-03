@@ -23,8 +23,9 @@ business-analyst-portfolio/
 │   ├── patient-no-show-analysis.html
 │   ├── immunization-program-performance.html
 │   ├── sales-performance-dashboard.html
-│   ├── prior-authorization-process-redesign.html
-│   └── closed-loop-medication-platform.html
+│   ├── pharmacy-delivery-process-improvement.html
+│   ├── closed-loop-medication-platform.html
+│   └── regional-health-surveillance.html
 │
 └── assets/
     ├── css/style.css           ← all styling (colours, fonts, layout)
@@ -90,7 +91,7 @@ Almost everything is in **one file: `assets/js/data.js`**. Open it in any text e
 | Jobs | `data.js` → `experience` |
 | "How I work" steps | `data.js` → `approach` |
 | Selected results table | `data.js` → `results` |
-| Projects and case studies | `data.js` → `projects` |
+| Projects, case studies and their pictures | `data.js` → `projects` |
 | Page title / Google description | `index.html`: the `EDIT: SEO & SHARING` block at the top |
 
 **Editing tips**
@@ -105,10 +106,14 @@ Almost everything is in **one file: `assets/js/data.js`**. Open it in any text e
 
 - **Your photo:** replace `assets/images/profile.jpg` with a new photo of the **same name**.
   A portrait (4:5) image around 900 × 1100 pixels works best.
-- **Project covers:** the five covers in `assets/images/projects/` were designed for you from your
-  real headline figures. To use your own screenshots instead, save them at **1600 × 1000 pixels**
-  (16:10) with the same file names, for example `patient-no-show-analysis-thumbnail.png`,
-  and overwrite the old files. Or use a new name and update the `image:` line for that project in `data.js`.
+- **Project covers:** each card in `assets/images/projects/` (`<slug>-thumbnail.webp`, 1600 × 1000) shows the
+  project's headline figure beside one of its real pictures. A `.jpg` copy with the same name is the picture
+  LinkedIn shows when a case study link is shared. To change a cover, overwrite both files with the same names.
+- **Project pictures:** the pictures on each case-study page live in `assets/images/projects/gallery/` and are
+  listed under `gallery:` for that project in `data.js`. Each one has `src` (the file), `alt` (what the picture
+  shows, for screen readers) and `caption` (the line under it). The first picture is the one shown first.
+  Visitors can open any picture full size and zoom in, which helps with wide process maps.
+  Before adding a picture, remove company logos and names from it.
 - **Sharing image:** `assets/images/og-image.png` (1200 × 630) is what LinkedIn shows when you share your link.
 - Keep images under about 300 KB each. <https://squoosh.app> is a free tool for shrinking them.
 
@@ -162,7 +167,7 @@ Each case study can show download buttons. They're hidden until you add the file
    **Business problem → Objective → Approach → Analysis → Findings → Recommendations → Outcome → Business impact**.
 4. Copy any file in the `projects/` folder, rename it to `<your-slug>.html`, open it and change
    `data-project="..."` on the `<body>` line to your new slug. Optionally update its `<title>` and description.
-5. Add a cover image at the path you set in `image:`.
+5. Add a cover image at the path you set in `image:`, and its pictures under `gallery:`.
 
 To remove a project, delete its block in `data.js` and its file in `projects/`.
 
